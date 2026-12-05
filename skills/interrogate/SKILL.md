@@ -14,7 +14,7 @@ The scope is what the user names. Otherwise it is the branch diff from its merge
 
 ## Fan out
 
-Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with three changes. Pick 2–3 distinct model families as adversaries. Copy the scope's uncommitted changes into each worktree (or push a review branch/SHA when fanning out via Hub `create_workspace`). In place of the arena task and rationale, give each adversary the scope, the intent, and this brief:
+Run Interrogate from Hub so adversaries run in isolated workspaces on distinct model families. Push the target branch first so every adversary checks out the exact same commit SHA (never rely on uncommitted changes in another container). Call `create_workspace` in parallel for 2–3 distinct model families (starting each prompt with `Read /home/agents-in-the-cloud/.npstack/live/skills/npmode/worker.md before anything else.`), wait with `wait_for_workspaces`, read results via `read_workspace`, and park finished adversary workspaces with `park_workspace`. Give each adversary the branch, commit SHA, base branch, intent, and this brief:
 
 > Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
 

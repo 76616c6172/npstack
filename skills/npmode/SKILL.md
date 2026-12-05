@@ -8,7 +8,7 @@ color: yellow
 
 # npmode
 
-Bundled skills live at `../<name>/SKILL.md` from this file (installed at `/home/agents-in-the-cloud/.npstack/live/skills/`), so put this file's absolute path in every `np-agent` prompt. Repository `AGENTS.md` rules always take precedence when they conflict with a global skill.
+Bundled skills live at `../<name>/SKILL.md` from this file (installed read-only at `/home/agents-in-the-cloud/.npstack/live/skills/`), so put this file's absolute path in every `np-agent` worker kickoff. Repository `AGENTS.md` rules always take precedence when they conflict with a global skill.
 
 ## Non-negotiables
 
@@ -17,7 +17,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether a workspace subagent or a Hub-spawned workspace via `create_workspace` → the first line of its kickoff is `Read /home/agents-in-the-cloud/.npstack/live/skills/npmode/worker.md before anything else.`. The operator's rules live in skills that only load on demand, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus `/home/agents-in-the-cloud/.npstack/live/skills/npmode/SKILL.md` for an `np-agent` delegate.
+- Starting any worker workspace from Hub via `create_workspace` → the first line of its kickoff is `Read /home/agents-in-the-cloud/.npstack/live/skills/npmode/worker.md before anything else.`. All `npstack` skills set `disable-model-invocation: true`, so they never enter a worker's default context and reach a worker only by explicit file path. Keep the rest of the kickoff to the goal, base branch/SHA, constraints, and proof required — plus `/home/agents-in-the-cloud/.npstack/live/skills/npmode/SKILL.md` for full `np-agent` work.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -81,19 +81,22 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 
-## Subagents & Delegated Workspaces
+## Delegation (Hub Only)
 
-**Use `np-agent` (`/home/agents-in-the-cloud/.npstack/live/agents/np-agent.md`) for any delegate you spawn directly inside a playbook step.** The thread that receives `/npmode` owns the playbook itself. Routed workflow skills (`arena`, `interrogate`, `no-comments`) set their own delegate brief. Respect it.
+**Only Hub (`nox-hub`) delegates.** Hub spawns isolated worker workspaces via `create_workspace`, monitors them with `wait_for_workspaces`, reads compact summaries via `read_workspace` (`question` or `mode: "summary"`), and parks finished ephemeral verifier/review workspaces with `park_workspace`.
 
-**Defaults for every delegation.** Pass file pointers rather than inlined context, run independent delegates in parallel, and pick an explicit model and reasoning level when your harness supports it:
+**Workspace agents do not spawn nested subagents.** Inside a workspace (Pi, Built-in, Claude, Codex — note that Pi has no subagent tool), execute your assigned scope directly inside `/work` with the same rigor and review separation. Never nest delegation trees.
 
-- Inside a **workspace** (Built-in Agent, Claude Code, Pi, Codex): delegate via the agent's native subagent tool (passing `Read /home/agents-in-the-cloud/.npstack/live/skills/npmode/worker.md before anything else.` and `/home/agents-in-the-cloud/.npstack/live/agents/np-agent.md`), or own small single-file diffs directly with the same review separation when subagents are unavailable.
-- From **Hub** (`nox-hub`): delegate parallel workstreams, PR owners, and independent verifiers via `create_workspace` (explicit `agent_type`, `model`, and `thinking_level` from the models enabled in AgentsInTheCloud Settings), monitor with `wait_for_workspaces`, and inspect with `read_workspace` (`question` or `mode: "summary"`).
-- **Match the model to the job.** Use your strongest coding model at high/xhigh reasoning for code, architecture, and hard debugging; lower reasoning for routine mechanical edits; and use **distinct model families** for review panels (`arena`, `interrogate`, and `show-me-your-work` trail audits). If a configured model slug is unavailable, fall back to the active default and say so.
+**Defaults for Hub delegation:**
 
-You own every delegate's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+- **Prefer `create_workspace(template=...)` or `read_workspace` on an existing thread** instead of cloning large repos into Hub's own empty scratch container.
+- **Pass file pointers, not pasted docs.** Line 1 of every worker kickoff is `Read /home/agents-in-the-cloud/.npstack/live/skills/npmode/worker.md before anything else.`. For coding delegates, also point to `/home/agents-in-the-cloud/.npstack/live/agents/np-agent.md` and `/home/agents-in-the-cloud/.npstack/live/skills/npmode/SKILL.md`. Routed workflow skills (`arena`, `interrogate`, `no-comments`) set their own worker brief. Respect it.
+- **Handoffs across workspaces travel through pushed Git branches and exact commit SHAs** (or `/persistent`), never uncommitted local state. Always instruct an implementing worker to push its branch and report the exact SHA before spawning a verifier, adversary, or judge workspace.
+- **Match the model to the job.** Pass explicit `agent_type`, `model`, and `thinking_level` from the models enabled in AgentsInTheCloud Settings: strongest coding model at high/xhigh reasoning for code, architecture, and hard debugging; lower reasoning for routine mechanical work; and **distinct model families** for review panels (`arena`, `interrogate`, and `show-me-your-work` trail audits). If a chosen model slug is unavailable, fall back to the active default and say so.
 
-**Fresh delegates by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent or workspace with the original brief, every later directive, and the prior agent's report and branch/commit SHA. Reuse an existing subagent or workspace only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a running process.
+Hub owns every delegate's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+
+**Fresh workspaces by default.** Give a fix round, a retry, or an independent verification pass to a fresh workspace with the original brief, every later directive, and the prior worker's report and pushed commit SHA. Reuse an existing workspace via `send_workspace_message` only when the work needs state that already lives in it and is costly to recreate (its checkout, running server, or in-progress branch).
 
 ## Writing the reply
 

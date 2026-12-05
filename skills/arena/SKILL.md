@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Arena
 
-Open a checklist/todo list with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
+Open a checklist/todo list with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything. Run Arena from Hub (which spawns isolated candidate workspaces via `create_workspace`); inside a single workspace without delegation, prototype 2–3 competing options sequentially in separate branches or directories.
 
 ## Phase A: Frame
 
@@ -14,18 +14,18 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick 2–3 runners across distinct model families enabled in AgentsInTheCloud Settings (keeping at least two runners). Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each delegate's reasoning level per the Subagents & Delegated Workspaces section of the **npmode** skill.
-4. Give each candidate its own isolated output location (its own AgentsInTheCloud workspace via Hub `create_workspace`, a dedicated git worktree, or `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
+3. Pick 2–3 runners across distinct model families enabled in AgentsInTheCloud Settings (keeping at least two runners). Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each worker's reasoning level per the Delegation (Hub Only) section of the **npmode** skill.
+4. Give each candidate its own isolated workspace (`create_workspace`) and its own Git branch (pushed at completion with exact SHA, or a dedicated path under `/persistent/arena-<slug>/candidate-<n>/` when no repo branch applies), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
 
-Spawn all N delegates in parallel in one turn, each with the task, the path to the shared grounding, its own output path or branch, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
+Spawn all N worker workspaces in parallel via `create_workspace` in one turn (each starting with `Read /home/agents-in-the-cloud/.npstack/live/skills/npmode/worker.md before anything else.`), giving each the task, base branch/SHA, its own branch or output path, and instructions to push/save the artifact plus a short rationale naming the alternatives it considered and what it rejected. Wait with `wait_for_workspaces`.
 
 If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one read-only judge on a model from a **different vendor** than the parent's model (if you cannot determine the parent's vendor or only one vendor is enabled, note that the vendor check did not run). While you read in Phase D, the judge scores each candidate, by path or branch label, on each rubric criterion and recommends a base.
+After all Phase B candidates push their branches/artifacts, spawn one read-only judge workspace on a model from a **different vendor** than Hub's model (if only one vendor is enabled, note that the vendor check did not run). Pass it the candidate branch names/SHAs (or `/persistent` paths) and the rubric; while you read in Phase D, the judge scores each candidate by neutral label on each rubric criterion and recommends a base. Park finished candidate and judge workspaces with `park_workspace` once synthesis is complete.
 
 ## Phase D: Pick a base
 
