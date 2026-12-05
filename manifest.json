@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "name": "nox-stack",
+  "name": "nstack",
+  "entrypoint": "nmode",
   "upstream": {
     "repository": "cursor/plugins",
     "path": "pstack",
@@ -14,8 +15,8 @@
   },
   "agents": [
     {
-      "name": "poteto-agent",
-      "path": "agents/poteto-agent.md"
+      "name": "nmode-agent",
+      "path": "agents/nmode-agent.md"
     },
     {
       "name": "comment-sicko",
@@ -25,65 +26,65 @@
   "playbooks": [
     {
       "name": "investigation",
-      "path": "skills/poteto-mode/playbooks/investigation.md"
+      "path": "skills/nmode/playbooks/investigation.md"
     },
     {
       "name": "bug-fix",
-      "path": "skills/poteto-mode/playbooks/bug-fix.md"
+      "path": "skills/nmode/playbooks/bug-fix.md"
     },
     {
       "name": "runtime-forensics",
-      "path": "skills/poteto-mode/playbooks/runtime-forensics.md"
+      "path": "skills/nmode/playbooks/runtime-forensics.md"
     },
     {
       "name": "trace-forensics",
-      "path": "skills/poteto-mode/playbooks/trace-forensics.md"
+      "path": "skills/nmode/playbooks/trace-forensics.md"
     },
     {
       "name": "feature",
-      "path": "skills/poteto-mode/playbooks/feature.md"
+      "path": "skills/nmode/playbooks/feature.md"
     },
     {
       "name": "refactoring",
-      "path": "skills/poteto-mode/playbooks/refactoring.md"
+      "path": "skills/nmode/playbooks/refactoring.md"
     },
     {
       "name": "prototype",
-      "path": "skills/poteto-mode/playbooks/prototype.md"
+      "path": "skills/nmode/playbooks/prototype.md"
     },
     {
       "name": "perf-issue",
-      "path": "skills/poteto-mode/playbooks/perf-issue.md"
+      "path": "skills/nmode/playbooks/perf-issue.md"
     },
     {
       "name": "hillclimb",
-      "path": "skills/poteto-mode/playbooks/hillclimb.md"
+      "path": "skills/nmode/playbooks/hillclimb.md"
     },
     {
       "name": "visual-parity",
-      "path": "skills/poteto-mode/playbooks/visual-parity.md"
+      "path": "skills/nmode/playbooks/visual-parity.md"
     },
     {
       "name": "opening-a-pr",
-      "path": "skills/poteto-mode/playbooks/opening-a-pr.md"
+      "path": "skills/nmode/playbooks/opening-a-pr.md"
     },
     {
       "name": "babysit",
-      "path": "skills/poteto-mode/playbooks/babysit.md"
+      "path": "skills/nmode/playbooks/babysit.md"
     },
     {
       "name": "shipping",
-      "path": "skills/poteto-mode/playbooks/shipping.md"
+      "path": "skills/nmode/playbooks/shipping.md"
     },
     {
       "name": "pause-safely",
-      "path": "skills/poteto-mode/playbooks/pause-safely.md"
+      "path": "skills/nmode/playbooks/pause-safely.md"
     }
   ],
   "skills": [
     {
-      "name": "poteto-mode",
-      "path": "skills/poteto-mode/SKILL.md"
+      "name": "nmode",
+      "path": "skills/nmode/SKILL.md"
     },
     {
       "name": "in-your-own-words",
@@ -269,7 +270,7 @@
   "contracts": [
     {
       "name": "worker.md",
-      "path": "skills/poteto-mode/worker.md"
+      "path": "skills/nmode/worker.md"
     }
   ]
 }

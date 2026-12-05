@@ -14,7 +14,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick 2–3 runners across distinct model families enabled in AgentsInTheCloud Settings (keeping at least two runners). Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each delegate's reasoning level per the Subagents & Delegated Workspaces section of the **poteto-mode** skill.
+3. Pick 2–3 runners across distinct model families enabled in AgentsInTheCloud Settings (keeping at least two runners). Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each delegate's reasoning level per the Subagents & Delegated Workspaces section of the **nmode** skill.
 4. Give each candidate its own isolated output location (its own AgentsInTheCloud workspace via Hub `create_workspace`, a dedicated git worktree, or `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out

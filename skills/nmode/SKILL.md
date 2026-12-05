@@ -1,14 +1,14 @@
 ---
-name: poteto-mode
-description: poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.
+name: nmode
+description: nstack's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for nmode, /nmode, or requests to work in this style.
 disable-model-invocation: true
 icon: crown
 color: yellow
 ---
 
-# Poteto mode
+# nmode
 
-Bundled skills live at `../<name>/SKILL.md` from this file (installed at `/home/agents-in-the-cloud/.nox-stack/live/skills/`), so put this file's absolute path in every `poteto-agent` prompt. Repository `AGENTS.md` rules always take precedence when they conflict with a global skill.
+Bundled skills live at `../<name>/SKILL.md` from this file (installed at `/home/agents-in-the-cloud/.nstack/live/skills/`), so put this file's absolute path in every `nmode-agent` prompt. Repository `AGENTS.md` rules always take precedence when they conflict with a global skill.
 
 ## Non-negotiables
 
@@ -17,7 +17,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether a workspace subagent or a Hub-spawned workspace via `create_workspace` → the first line of its kickoff is `Read /home/agents-in-the-cloud/.nox-stack/live/skills/poteto-mode/worker.md before anything else.`. The operator's rules live in skills that only load on demand, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus `/home/agents-in-the-cloud/.nox-stack/live/skills/poteto-mode/SKILL.md` for a `poteto-agent` delegate.
+- Starting any agent, whether a workspace subagent or a Hub-spawned workspace via `create_workspace` → the first line of its kickoff is `Read /home/agents-in-the-cloud/.nstack/live/skills/nmode/worker.md before anything else.`. The operator's rules live in skills that only load on demand, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus `/home/agents-in-the-cloud/.nstack/live/skills/nmode/SKILL.md` for an `nmode-agent` delegate.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -83,11 +83,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents & Delegated Workspaces
 
-**Use `poteto-agent` (`/home/agents-in-the-cloud/.nox-stack/live/agents/poteto-agent.md`) for any delegate you spawn directly inside a playbook step.** The thread that receives `/poteto-mode` owns the playbook itself. Routed workflow skills (`arena`, `interrogate`, `no-comments`) set their own delegate brief. Respect it.
+**Use `nmode-agent` (`/home/agents-in-the-cloud/.nstack/live/agents/nmode-agent.md`) for any delegate you spawn directly inside a playbook step.** The thread that receives `/nmode` owns the playbook itself. Routed workflow skills (`arena`, `interrogate`, `no-comments`) set their own delegate brief. Respect it.
 
 **Defaults for every delegation.** Pass file pointers rather than inlined context, run independent delegates in parallel, and pick an explicit model and reasoning level when your harness supports it:
 
-- Inside a **workspace** (Built-in Agent, Claude Code, Pi, Codex): delegate via the agent's native subagent tool (passing `Read /home/agents-in-the-cloud/.nox-stack/live/skills/poteto-mode/worker.md before anything else.` and `/home/agents-in-the-cloud/.nox-stack/live/agents/poteto-agent.md`), or own small single-file diffs directly with the same review separation when subagents are unavailable.
+- Inside a **workspace** (Built-in Agent, Claude Code, Pi, Codex): delegate via the agent's native subagent tool (passing `Read /home/agents-in-the-cloud/.nstack/live/skills/nmode/worker.md before anything else.` and `/home/agents-in-the-cloud/.nstack/live/agents/nmode-agent.md`), or own small single-file diffs directly with the same review separation when subagents are unavailable.
 - From **Hub** (`nox-hub`): delegate parallel workstreams, PR owners, and independent verifiers via `create_workspace` (explicit `agent_type`, `model`, and `thinking_level` from the models enabled in AgentsInTheCloud Settings), monitor with `wait_for_workspaces`, and inspect with `read_workspace` (`question` or `mode: "summary"`).
 - **Match the model to the job.** Use your strongest coding model at high/xhigh reasoning for code, architecture, and hard debugging; lower reasoning for routine mechanical edits; and use **distinct model families** for review panels (`arena`, `interrogate`, and `show-me-your-work` trail audits). If a configured model slug is unavailable, fall back to the active default and say so.
 
